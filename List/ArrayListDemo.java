@@ -31,17 +31,16 @@ public class ArrayListDemo {
         // Remove by value
         list.remove(Integer.valueOf(30));
 
-        // Capacity
+        // Reserve capacity
         list.ensureCapacity(50);
 
-        // Clone
-        ArrayList<Integer> copy =
-                (ArrayList<Integer>) list.clone();
+        // Create a copy (instead of clone())
+        ArrayList<Integer> copy = new ArrayList<>(list);
 
-        // Trim memory
+        // Reduce unused capacity
         list.trimToSize();
 
-        System.out.println("Original: " + list);
-        System.out.println("Clone: " + copy);
+        System.out.println("Original : " + list);
+        System.out.println("Copy     : " + copy);
     }
 }
